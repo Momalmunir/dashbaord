@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AUTH SECTION -->
+  <div class="login-container" id="login">
+    <h2>Login</h2>
+    <form>
+      <input type="text" placeholder="Username" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit" onclick="event.preventDefault(); showDashboard()">Login</button>
+    </form>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div class="dashboard hidden" id="dashboard">
+    <header>
+      <h1>📊 Data Dashboard</h1>
+      <select id="filterSelect" onchange="filterData()">
+        <option value="all">All</option>
+        <option value="sales">Sales</option>
+        <option value="users">Users</option>
+        <option value="traffic">Traffic</option>
+      </select>
+    </header>
+
+    <div class="cards">
+      <div class="card" data-type="sales">
+        <h2>Total Sales</h2>
+        <p>$25,000</p>
+      </div>
+      <div class="card" data-type="users">
+        <h2>New Users</h2>
+        <p>1,230</p>
+      </div>
+      <div class="card" data-type="traffic">
+        <h2>Site Visits</h2>
+        <p>8,400</p>
+      </div>
+      <div class="card" data-type="sales">
+        <h2>Revenue</h2>
+        <p>$6,300</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showDashboard() {
+      document.getElementById("login").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+    }
+
+    function filterData() {
+      const value = document.getElementById("filterSelect").value;
+      const cards = document.querySelectorAll(".card");
+      cards.forEach(card => {
+        if (value === "all" || card.dataset.type === value) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
